@@ -2099,7 +2099,11 @@ declare class Project {
   /** The project’s render queue. */
   readonly renderQueue: RenderQueue
 
-  readonly usedFonts: { Font: FontObject; usedAt: { layerID: number; layerTimeD: number }[] }[]
+    /** Used fonts in the project. */
+  readonly usedFonts: { font: FontObject; usedAt: { layerID: number; layerTimeD: number }[] }[]
+
+  /** When true, the project has unsaved changes. */
+  readonly dirty: boolean
 
   /** The color depth of the current project. */
   bitsPerChannel: number
